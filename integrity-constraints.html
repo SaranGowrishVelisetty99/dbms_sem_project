@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DDL Commands | Book Exchange System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Reusing core styles for consistency */
+:root { --bg: #0b0f1a; --bg-soft: #111827; --ink: #f8fafc; --muted: #c7d2fe; --accent1: #22d3ee; --accent2: #fb7185; --accent3: #34d399; }
+[data-theme="light"] { --bg: #f8fafc; --bg-soft: #eef2ff; --ink: #0f172a; --muted: #475569; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: "Space Grotesk", sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; transition: background 0.6s ease; }
+nav { width: 100%; padding: 22px 60px; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(18px); background: rgba(15,23,42,0.55); position: fixed; left: 0; top: 0; z-index: 1600; }
+.nav-left { display: flex; align-items: center; gap: 16px; }
+.nav-left img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--accent1); object-fit: cover; }
+.nav-left span { font-weight: 700; font-size: 16px; }
+section { padding: 140px 10% 60px; min-height: 100vh; opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+section.visible { opacity: 1; transform: translateY(0); }
+.story h3 { font-size: 42px; background: linear-gradient(90deg, var(--accent1), var(--accent2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.story p { margin-top: 10px; color: var(--muted); font-size: 18px; }
+.pdf-shell { max-width: 900px; margin: 40px auto 0; border-radius: 24px; padding: 2px; background: linear-gradient(135deg, rgba(34,211,238,0.3), rgba(251,113,133,0.3)); }
+.pdf-frame { background: var(--bg-soft); border-radius: 22px; padding: 30px; color: var(--ink); }
+.code-block { font-family: monospace; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px; color: var(--accent3); margin-top: 15px; overflow-x: auto; }
+.sidebar { position: fixed; left: 20px; width: 200px; background: rgba(15,23,42,0.6); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; z-index: 1500; overflow-y: auto; bottom: 20px; }
+.sidebar a { color: var(--ink); text-decoration: none; padding: 4px 10px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+.sidebar a:hover { background: linear-gradient(90deg,var(--accent1),var(--accent2)); color: white; }
+.menu-group { margin-top: 6px; font-size: 14px; color: var(--muted); font-weight: 700; padding: 2px 8px; }
+.theme-btn { margin-left: 30px; cursor: pointer; font-size: 18px; }
+@media(min-width:900px) { body { padding-left: 240px; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-left">
+    <img src="profile.jpeg">
+    <span>24EU08128</span>
+    <span>Velisetty Saran Gowrish</span>
+    <span>Book Exchange System</span>
+  </div>
+</nav>
+<aside class="sidebar">
+  <a href="index.html#home">Home</a>
+
+  <a href="abstract.html#overview">Abstract</a>
+
+  <a href="abstract.html#overview">Information Model</a>
+  <a href="er-model.html">Relational Model</a>
+
+  <div class="menu-group">DDL Commands</div>
+  <a href="ddl-commands.html#create">Create</a>
+  <a href="ddl-commands.html#alter">Alter</a>
+  <a href="ddl-commands.html#drop">Drop</a>
+
+  <div class="menu-group">DML Commands</div>
+  <a href="dml-commands.html#insert">Insert</a>
+  <a href="dml-commands.html#update">Update</a>
+  <a href="dml-commands.html#delete">Delete</a>
+
+  <div class="menu-group">Aggregate Operators</div>
+  <a href="aggregate-operators.html#sum">Sum</a>
+  <a href="aggregate-operators.html#average">Average</a>
+  <a href="aggregate-operators.html#max">Max</a>
+  <a href="aggregate-operators.html#min">Min</a>
+  <a href="aggregate-operators.html#count">Count</a>
+
+  <a href="aggregate-operators.html#like">Like Operator</a>
+  <a href="aggregate-operators.html#groupby">Group By</a>
+  <a href="aggregate-operators.html#orderby">Order By</a>
+  <a href="aggregate-operators.html#having">Having</a>
+
+  <div class="menu-group">Nested Query</div>
+  <a href="nested-queries.html#in">IN</a>
+  <a href="nested-queries.html#notin">NOT IN</a>
+  <a href="nested-queries.html#exists">EXISTS</a>
+  <a href="nested-queries.html#notexists">NOT EXISTS</a>
+  <a href="nested-queries.html#all">ALL</a>
+  <a href="nested-queries.html#any">ANY</a>
+
+  <div class="menu-group">Integrity Constraints</div>
+  <a href="integrity-constraints.html#null">NULL</a>
+  <a href="integrity-constraints.html#notnull">NOT NULL</a>
+  <a href="integrity-constraints.html#unique">UNIQUE</a>
+  <a href="integrity-constraints.html#default">DEFAULT</a>
+
+  <div class="menu-group">Home Assignments</div>
+  <a href="homeassignment.html#ha1">HA-1</a>
+  <a href="homeassignment.html#ha2">HA-2</a>
+  <a href="homeassignment.html#ha3">HA-3</a>
+  <a href="homeassignment.html#ha4">HA-4</a>
+
+  <span class="theme-btn" onclick="toggleTheme()">🌗</span>
+</aside>
+
+<section id="null">
+  <div class="story"><h3>NULL Constraint</h3><p>Allows a column to have a NULL value, representing the absence of data.</p></div>
+  <div style="justify-content: space-evenly;">
+    <img src="int_imgs/null.png" alt="NULL Constraint Example">
+  </div>
+</section>
+
+<section id="notnull">
+  <div class="story"><h3>NOT NULL Constraint</h3><p>Ensures that a column cannot have a NULL value, requiring data for every record.</p></div>
+  <div style="justify-content: space-evenly;">
+    <img src="int_imgs/notnull.png" alt="NOT NULL Constraint Example">
+  </div>
+</section>
+
+<section id="unique">
+  <div class="story"><h3>UNIQUE Constraint</h3><p>Guarantees that all values in a column are distinct from one another.</p></div>
+  <div style="justify-content: space-evenly;">
+    <img src="int_imgs/unique.png" alt="UNIQUE Constraint Example">
+  </div>
+</section>
+
+<section id="default">
+  <div class="story"><h3>DEFAULT Constraint</h3><p>Provides a predefined value for a column if no value is explicitly provided during insertion.</p></div>
+  <div style="justify-content: space-evenly;">
+    <img src="int_imgs/default.png" alt="DEFAULT Constraint Example">
+  </div>
+</section>
+
+<script>
+const observer = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+document.querySelectorAll('section').forEach(s => observer.observe(s));
+function toggleTheme() { document.body.dataset.theme = document.body.dataset.theme === "light" ? "" : "light"; }
+function positionSidebarBelowHeader() {
+  const nav = document.querySelector('nav');
+  const sidebar = document.querySelector('.sidebar');
+  if (!nav || !sidebar) return;
+  const navHeight = nav.offsetHeight;
+  sidebar.style.top = `${navHeight + 4}px`;
+  const extra = Math.max(0, navHeight - 140);
+  document.body.style.paddingTop = extra ? `${extra}px` : '';
+}
+window.addEventListener('load', positionSidebarBelowHeader);
+window.addEventListener('resize', positionSidebarBelowHeader);
+</script>
+</body></html>

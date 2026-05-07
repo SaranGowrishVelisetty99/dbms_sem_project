@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Exchange System | DBMS Project</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0f1a;
+  --bg-soft: #111827;
+  --ink: #f8fafc;
+  --muted: #c7d2fe;
+  --accent1: #22d3ee;
+  --accent2: #fb7185;
+  --accent3: #34d399;
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-soft: #eef2ff;
+  --ink: #0f172a;
+  --muted: #475569;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Space Grotesk", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background 0.6s ease, color 0.6s ease;
+}
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, var(--accent1), var(--bg));
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+}
+
+.loader-ring {
+  width: 70px;
+  height: 70px;
+  border: 6px solid rgba(255,255,255,0.2);
+  border-top: 6px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+nav {
+  width: 100%;
+  padding: 22px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(18px);
+  background: rgba(15,23,42,0.55);
+  transition: background 0.5s ease;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1600;
+}
+
+[data-theme="light"] nav {
+  background: rgba(248,250,252,0.85);
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-left img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent1);
+}
+
+.nav-left span {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.nav-links a {
+  margin-left: 28px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.theme-btn {
+  margin-left: 30px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+section {
+  padding: 140px 10%;
+  min-height: 100vh;
+  opacity: 0;
+  transform: translateY(60px) scale(0.98);
+  transition: opacity 1s ease, transform 1s cubic-bezier(.19,1,.22,1);
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#home {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, rgba(34,211,238,0.25), transparent 60%),
+    radial-gradient(circle at bottom, rgba(251,113,133,0.25), transparent 60%);
+}
+
+.hero h1 {
+  font-size: 64px;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  max-width: 760px;
+  margin: 24px auto;
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.story {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.story h3 { font-size: 42px; }
+
+.story p {
+  margin-top: 18px;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.pdf-shell {
+  max-width: 1200px;
+  margin: 80px auto 0;
+  border-radius: 36px;
+  padding: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(34,211,238,0.3),
+    rgba(251,113,133,0.3),
+    rgba(52,211,153,0.3)
+  );
+}
+
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 26px;
+}
+
+
+.pdf-frame {
+  background: #071021; /* dark card */
+  border-radius: 26px;
+  padding: 12px;
+  box-shadow: 0 60px 160px rgba(0,0,0,0.25);
+  color: var(--ink);
+}
+
+[data-theme="light"] .pdf-frame {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.pdf-frame p { color: inherit; }
+
+
+/* Removed unused PDF iframe and fullscreen styles */
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media(max-width: 768px) {
+  .hero h1 { font-size: 44px; }
+}
+
+/* Sidebar for navigation */
+.sidebar {
+  position: fixed;
+  left: 20px;
+  top: 20px;
+  width: 200px;
+  background: rgba(15,23,42,0.6);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1500;
+  overflow-y: auto;
+  bottom: 20px;
+}
+.sidebar a {
+  color: var(--ink);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.menu-group {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 2px 8px;
+}
+
+.sidebar a {
+  padding-left: 14px;
+  font-size: 14px;
+}
+
+.sidebar .menu-group + a {
+  padding-left: 22px;
+}
+
+.sidebar a:hover { background: linear-gradient(90deg,var(--accent1),var(--accent2)); color: white; }
+
+@media(min-width:900px) { body { padding-left: 240px; } }
+</style>
+</head>
+
+<body>
+
+<div id="loader"><div class="loader-ring"></div></div>
+
+<nav>
+  <div class="nav-left">
+    <img src="profile.jpeg">
+    <span>24EU08128</span>
+    <span>Velisetty Saran Gowrish</span>
+    <span>Book Exchange System</span>
+  </div>
+  <!-- nav-links moved to sidebar -->
+</nav>
+
+<aside class="sidebar">
+  <a href="index.html#home">Home</a>
+
+  <a href="abstract.html#overview">Abstract</a>
+
+  <a href="abstract.html#overview">Information Model</a>
+  <a href="er-model.html">Relational Model</a>
+
+  <div class="menu-group">DDL Commands</div>
+  <a href="ddl-commands.html#create">Create</a>
+  <a href="ddl-commands.html#alter">Alter</a>
+  <a href="ddl-commands.html#drop">Drop</a>
+
+  <div class="menu-group">DML Commands</div>
+  <a href="dml-commands.html#insert">Insert</a>
+  <a href="dml-commands.html#update">Update</a>
+  <a href="dml-commands.html#delete">Delete</a>
+
+  <div class="menu-group">Aggregate Operators</div>
+  <a href="aggregate-operators.html#sum">Sum</a>
+  <a href="aggregate-operators.html#average">Average</a>
+  <a href="aggregate-operators.html#max">Max</a>
+  <a href="aggregate-operators.html#min">Min</a>
+  <a href="aggregate-operators.html#count">Count</a>
+
+  <a href="aggregate-operators.html#like">Like Operator</a>
+  <a href="aggregate-operators.html#groupby">Group By</a>
+  <a href="aggregate-operators.html#orderby">Order By</a>
+  <a href="aggregate-operators.html#having">Having</a>
+
+  <div class="menu-group">Nested Query</div>
+  <a href="nested-queries.html#in">IN</a>
+  <a href="nested-queries.html#notin">NOT IN</a>
+  <a href="nested-queries.html#exists">EXISTS</a>
+  <a href="nested-queries.html#notexists">NOT EXISTS</a>
+  <a href="nested-queries.html#all">ALL</a>
+  <a href="nested-queries.html#any">ANY</a>
+
+  <div class="menu-group">Integrity Constraints</div>
+  <a href="integrity-constraints.html#null">NULL</a>
+  <a href="integrity-constraints.html#notnull">NOT NULL</a>
+  <a href="integrity-constraints.html#unique">UNIQUE</a>
+  <a href="integrity-constraints.html#default">DEFAULT</a>
+
+  <div class="menu-group">Home Assignments</div>
+  <a href="homeassignment.html#ha1">HA-1</a>
+  <a href="homeassignment.html#ha2">HA-2</a>
+  <a href="homeassignment.html#ha3">HA-3</a>
+  <a href="homeassignment.html#ha4">HA-4</a>
+
+  <span class="theme-btn" onclick="toggleTheme()">🌗</span>
+</aside>
+
+
+<section id="overview">
+  <div class="story">
+    <h3>Database Design & Architecture</h3>
+    <p>Relational schema and SQL implementation of the system.</p>
+  </div>
+
+  <div class="pdf-shell">
+    <div class="pdf-header">
+      <span>📘 Project Abstract</span>
+    </div>
+    <div class="pdf-frame">
+      <p style="padding:24px; font-size:18px; max-width:900px; margin:auto; line-height:1.6;">
+        The Book Exchange System is a database-driven application designed to facilitate the exchange of
+        books among users in an organized and efficient manner. The system allows users to list books they
+        own, search for available books posted by others, and request exchanges without the need for
+        direct monetary transactions.
+        This project is developed using MySQL as the core Database Management System to store and
+        manage data related to users, books, exchange requests, and transaction history. It ensures proper
+        data integrity through relational tables, primary and foreign keys, and constraints.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 · Book Exchange System · DBMS Academic Project
+</footer>
+
+<!-- Removed unused fullscreen PDF container -->
+
+<script>
+window.addEventListener("load", () => {
+  document.getElementById("loader").style.display = "none";
+});
+
+function toggleTheme() {
+  document.body.dataset.theme =
+    document.body.dataset.theme === "light" ? "" : "light";
+}
+
+const sections = document.querySelectorAll("section");
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add("visible");
+  });
+}, { threshold: 0.2 });
+
+sections.forEach(sec => observer.observe(sec));
+
+// Removed unused PDF open/close functions and keyboard handler.
+
+function positionSidebarBelowHeader() {
+  const nav = document.querySelector('nav');
+  const sidebar = document.querySelector('.sidebar');
+  if (!nav || !sidebar) return;
+  const navHeight = nav.offsetHeight;
+  sidebar.style.top = `${navHeight + 4}px`;
+  const extra = Math.max(0, navHeight - 140);
+  document.body.style.paddingTop = extra ? `${extra}px` : '';
+}
+
+window.addEventListener('load', positionSidebarBelowHeader);
+window.addEventListener('resize', positionSidebarBelowHeader);
+</script>
+
+</body>
+</html>
